@@ -3,6 +3,7 @@ import cors from 'cors';
 import { prisma } from './config/prisma.js';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './common/middlewares/errorHandler.js';
+import { authRoutes } from './container.js';
 
 export const app = express();
 
@@ -17,6 +18,8 @@ app.get('/health/db', async (_req, res) => {
   const users = await prisma.user.count();
   res.json({ ok: true, users });
 });
+
+app.use('/api/auth',authRoutes)
 
 app.use(notFound);
 app.use(errorHandler)
