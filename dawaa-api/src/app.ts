@@ -3,7 +3,7 @@ import cors from 'cors';
 import { prisma } from './config/prisma.js';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './common/middlewares/errorHandler.js';
-import { authRoutes } from './container.js';
+import { authRoutes, invitationRoutes, photoRoutes } from './container.js';
 
 export const app = express();
 
@@ -20,6 +20,7 @@ app.get('/health/db', async (_req, res) => {
 });
 
 app.use('/api/auth',authRoutes)
-
+app.use('/api/invitations',invitationRoutes);
+app.use('/api', photoRoutes);
 app.use(notFound);
 app.use(errorHandler)
